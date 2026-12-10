@@ -13,6 +13,7 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import 'bootstrap/dist/js/bootstrap.bundle.min.js'
 import './assets/styles/icons.css'
 import './assets/styles/main.css'
+import './assets/styles/hx.css'
 
 const app = createApp(App)
 
