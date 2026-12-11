@@ -93,10 +93,6 @@ html.hx-page body::before { display: none; }
 .hx-projects .hx-stage { height: calc(var(--n) * 70svh + 60svh); }
 /* Tablette et téléphone : la scène épinglée est plus courte, on ne reste pas bloqué des écrans entiers */
 @media (max-width: 899px) { .hx-experience .hx-stage { height: calc(var(--n) * 24svh + 70svh); } }
-/* Téléphone : le parcours est une simple liste, on la traverse comme le reste de la page */
-.hx-tlist { display: grid; gap: 2.4rem; padding: 1.5rem var(--gutter) 3rem; }
-.hx-tlist__item { display: grid; gap: 0.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
-.hx-tlist__img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--panel); margin-bottom: 0.4rem; }
 /* Téléphone : les projets se balaient du doigt, sans épinglage */
 @media (max-width: 767px) {
   .hx-projects .hx-stage { height: auto; }
@@ -213,3 +209,9 @@ html.hx-page body::before { display: none; }
   .hx-cap__img { animation: none; }
 }
 @media (hover: none) { .hx-pill:hover { border-color: var(--line); } }
+
+.hx-skip { margin-left: auto; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.9rem; border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--text); font: 500 0.72rem var(--mono); letter-spacing: 0.04em; cursor: pointer; }
+.hx-skip:hover { border-color: var(--accent); color: var(--accent); }
+.hx-career .hx-readout { white-space: nowrap; flex-wrap: nowrap; }
+.hx-skip { white-space: nowrap; flex: none; }
+@media (max-width: 767px) { .hx-career .hx-bar { width: auto; flex: 1; min-width: 2rem; } .hx-skip { padding: 0.4rem 0.75rem; } }
