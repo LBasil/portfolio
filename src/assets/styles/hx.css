@@ -215,3 +215,9 @@ html.hx-page body::before { display: none; }
 .hx-career .hx-readout { white-space: nowrap; flex-wrap: nowrap; }
 .hx-skip { white-space: nowrap; flex: none; }
 @media (max-width: 767px) { .hx-career .hx-bar { width: auto; flex: 1; min-width: 2rem; } .hx-skip { padding: 0.4rem 0.75rem; } }
+/* Téléphone : les archives se balaient aussi de côté */
+@media (max-width: 767px) {
+  .hx-archives .hx-grid { display: flex; gap: 1.2rem; overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); }
+  .hx-archives .hx-grid::-webkit-scrollbar { display: none; }
+  .hx-archives .hx-grid > * { flex: none; width: 74vw; scroll-snap-align: start; }
+}
