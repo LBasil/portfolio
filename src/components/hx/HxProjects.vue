@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { projects } from '@/data/projects'
 import { drive } from '@/scroll/engine'
 import { clamp, range } from '@/scroll/math'
+import { loopScroller } from '@/scroll/loop'
 import HxProjectCard from './HxProjectCard.vue'
 
 const { t } = useI18n()
@@ -14,7 +15,31 @@ const showArchives = ref(false)
 const stage = ref<HTMLElement>()
 let stop = () => {}
 
+// Téléphone : les rangées se balaient sans fin, la liste est donc rendue trois fois (copies inertes).
+const mq = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null
+const phone = ref(mq?.matches ?? false)
+const onMq = () => (phone.value = !!mq?.matches)
+const loop = <T,>(list: T[]) => (phone.value ? [...list, ...list, ...list] : list)
+const isCopy = (i: number, n: number) => phone.value && (i < n || i >= n * 2)
+let stopReel = () => {}
+let stopArch = () => {}
+const archList = ref<HTMLElement>()
+watch([phone, showArchives], async () => {
+  stopReel()
+  stopArch()
+  await nextTick()
+  if (!phone.value) return
+  const view = stage.value?.querySelector<HTMLElement>('.hx-reel__track')
+  if (view?.parentElement) stopReel = loopScroller(view.parentElement, active.value.length, view)
+  if (archList.value) stopArch = loopScroller(archList.value, archived.value.length)
+})
+
 onMounted(() => {
+  mq?.addEventListener('change', onMq)
+  if (phone.value) {
+    const t = stage.value?.querySelector<HTMLElement>('.hx-reel__track')
+    if (t?.parentElement) stopReel = loopScroller(t.parentElement, active.value.length, t)
+  }
   const root = stage.value
   if (!root) return
   const view = root.querySelector<HTMLElement>('.hx-reel__view')!
@@ -50,7 +75,12 @@ onMounted(() => {
     now.textContent = String(nearest + 1).padStart(2, '0')
   })
 })
-onBeforeUnmount(() => stop())
+onBeforeUnmount(() => {
+  stop()
+  stopReel()
+  stopArch()
+  mq?.removeEventListener('change', onMq)
+})
 </script>
 
 <template>
@@ -68,7 +98,7 @@ onBeforeUnmount(() => stop())
         </p>
         <div class="hx-reel__view">
           <ol class="hx-reel__track">
-            <li v-for="p in active" :key="p.title" class="hx-reel__card"><HxProjectCard :project="p" /></li>
+            <li v-for="(p, i) in loop(active)" :key="`${i}-${p.title}`" class="hx-reel__card" :inert="isCopy(i, active.length)"><HxProjectCard :project="p" /></li>
           </ol>
         </div>
       </div>
@@ -82,8 +112,8 @@ onBeforeUnmount(() => stop())
       <i class="fas" :class="showArchives ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i>&nbsp;
       {{ showArchives ? t('projects.hide') : t('projects.show', { n: archived.length }) }}
     </button>
-    <div v-if="showArchives" id="archives-list" class="hx-grid">
-      <HxProjectCard v-for="p in archived" :key="p.title" :project="p" />
+    <div v-if="showArchives" id="archives-list" ref="archList" class="hx-grid">
+      <div v-for="(p, i) in loop(archived)" :key="`${i}-${p.title}`" :inert="isCopy(i, archived.length)"><HxProjectCard :project="p" /></div>
     </div>
   </section>
 </template>
