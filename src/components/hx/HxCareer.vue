@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import type { TimelineEntry, TimelineFilter } from '@/types'
 import { timelineEntries } from '@/data/timeline'
 import { useLocale } from '@/composables/useLocale'
-import { drive } from '@/scroll/engine'
+import { drive, scrollToTarget } from '@/scroll/engine'
 import { clamp, easeOutCubic, range } from '@/scroll/math'
 
 const { t } = useI18n()
@@ -159,10 +159,11 @@ onBeforeUnmount(() => {
 
     <div ref="stageEl" class="hx-stage" :style="{ '--n': N }">
       <div class="hx-pin hx-career">
-        <p class="hx-readout hx-mono" aria-hidden="true">
-          <span><b class="hx-idx hx-num">01</b> / {{ pad(N) }}</span>
-          <span class="hx-bar"><span></span></span>
-        </p>
+        <div class="hx-readout hx-mono">
+          <span aria-hidden="true"><b class="hx-idx hx-num">01</b> / {{ pad(N) }}</span>
+          <span class="hx-bar" aria-hidden="true"><span></span></span>
+          <button type="button" class="hx-skip" @click="scrollToTarget('#portfolio')">{{ t('experience.skip') }} <i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+        </div>
 
         <div class="hx-career__map">
           <svg :viewBox="`0 0 ${geo.W} ${geo.H}`" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="t('experience.listAria')">

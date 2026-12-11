@@ -49,6 +49,7 @@ export const en: Messages = {
     subtitle: '<strong>Ankama Games</strong> · Front-end developer · Dofus Touch',
     period: 'September 2023 → present',
     count: '{n} contributions',
+    skip: 'Skip the timeline',
     filterAll: 'All',
     filterMaj: 'Updates',
     filterDevblog: 'Devblogs',

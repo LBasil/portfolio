@@ -1,23 +1,15 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { fitText } from '@/scroll/fit'
 
 const { t } = useI18n()
 const copied = ref(false)
-const wordmark = ref<HTMLElement>()
-let stopFit = () => {}
 
 async function copyEmail() {
   await navigator.clipboard.writeText('basil.lhote@gmail.com')
   copied.value = true
   setTimeout(() => (copied.value = false), 2000)
 }
-
-onMounted(() => {
-  if (wordmark.value) stopFit = fitText(wordmark.value)
-})
-onBeforeUnmount(() => stopFit())
 </script>
 
 <template>
@@ -38,9 +30,5 @@ onBeforeUnmount(() => stopFit())
       </button>
     </div>
     <span role="status" class="visually-hidden">{{ copied ? t('contact.copiedStatus') : '' }}</span>
-
-    <div class="hx-wordmark-wrap" aria-hidden="true">
-      <span ref="wordmark" class="hx-wordmark">{{ t('nav.brand').toUpperCase() }}</span>
-    </div>
   </section>
 </template>
