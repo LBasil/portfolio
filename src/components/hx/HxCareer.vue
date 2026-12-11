@@ -43,7 +43,10 @@ const current = computed(() => entries.value[Math.min(step.value, N.value - 1)])
 // ---- Géométrie : horizontale sur grand écran, verticale sur tablette et téléphone ----
 const mq = typeof matchMedia === 'function' ? matchMedia('(max-width: 899px)') : null
 const mobile = ref(mq?.matches ?? false)
+const mqPhone = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null
+const phone = ref(mqPhone?.matches ?? false)
 const onMq = () => (mobile.value = !!mq?.matches)
+const onMqPhone = () => (phone.value = !!mqPhone?.matches)
 
 type Pt = { x: number; y: number }
 const geo = computed(() => {
@@ -129,10 +132,21 @@ watch([geo, entries], async () => {
   await nextTick()
   bind()
 })
+function attach() {
+  stop()
+  stop = () => {}
+  if (!stageEl.value) return
+  bind()
+  stop = drive(stageEl.value, render)
+}
+watch(phone, async () => {
+  await nextTick()
+  attach()
+})
 onMounted(() => {
   mq?.addEventListener('change', onMq)
-  bind()
-  if (stageEl.value) stop = drive(stageEl.value, render)
+  mqPhone?.addEventListener('change', onMqPhone)
+  attach()
   timelineEntries.forEach((e) => {
     const img = new Image()
     img.src = e.image
@@ -141,6 +155,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stop()
   mq?.removeEventListener('change', onMq)
+  mqPhone?.removeEventListener('change', onMqPhone)
 })
 </script>
 
@@ -157,7 +172,19 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div ref="stageEl" class="hx-stage" :style="{ '--n': N }">
+    <ol v-if="phone" class="hx-tlist">
+      <li v-for="e in entries" :key="e.title" class="hx-tlist__item">
+        <img class="hx-tlist__img" :src="e.image" :alt="e.alt" width="640" height="360" loading="lazy" />
+        <p class="hx-cap__meta">
+          <span class="hx-type" :class="`hx-type--${e.type}`">{{ t(TYPE_KEYS[e.type]) }}</span>
+          <span class="hx-mono">{{ formatMonth(e.date) }}</span>
+        </p>
+        <h3 class="hx-cap__title">{{ e.title }}</h3>
+        <p class="hx-cap__desc">{{ localize(e.description) }}</p>
+        <a class="hx-link" :href="e.articleUrl" target="_blank" rel="noopener noreferrer" :aria-label="t('timeline.readAria', { title: e.title })">{{ t('timeline.read') }}</a>
+      </li>
+    </ol>
+    <div v-else ref="stageEl" class="hx-stage" :style="{ '--n': N }">
       <div class="hx-pin hx-career">
         <p class="hx-readout hx-mono" aria-hidden="true">
           <span><b class="hx-idx hx-num">01</b> / {{ pad(N) }}</span>

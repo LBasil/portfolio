@@ -93,12 +93,16 @@ html.hx-page body::before { display: none; }
 .hx-projects .hx-stage { height: calc(var(--n) * 70svh + 60svh); }
 /* Tablette et téléphone : la scène épinglée est plus courte, on ne reste pas bloqué des écrans entiers */
 @media (max-width: 899px) { .hx-experience .hx-stage { height: calc(var(--n) * 24svh + 70svh); } }
+/* Téléphone : le parcours est une simple liste, on la traverse comme le reste de la page */
+.hx-tlist { display: grid; gap: 2.4rem; padding: 1.5rem var(--gutter) 3rem; }
+.hx-tlist__item { display: grid; gap: 0.5rem; padding-top: 1.4rem; border-top: 1px solid var(--line); }
+.hx-tlist__img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; background: var(--panel); margin-bottom: 0.4rem; }
 /* Téléphone : les projets se balaient du doigt, sans épinglage */
 @media (max-width: 767px) {
   .hx-projects .hx-stage { height: auto; }
   .hx-projects .hx-pin { position: static; height: auto; overflow: visible; padding: 1rem 0 2rem; }
   .hx-reel .hx-readout { display: none; }
-  .hx-reel__view { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .hx-reel .hx-reel__view { overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
   .hx-reel__view::-webkit-scrollbar { display: none; }
   .hx-reel__track { transform: none !important; }
   .hx-reel__card { scroll-snap-align: center; opacity: 1 !important; transform: none !important; }
@@ -179,8 +183,6 @@ html.hx-page body::before { display: none; }
 .hx-contact__lead { max-width: 34rem; margin-bottom: 1.2rem; color: var(--muted); font-size: 1.1rem; }
 .hx-contact__lead strong { color: var(--text); font-weight: 600; }
 .hx-contact .hx-actions { margin-top: 1.6rem; }
-.hx-wordmark-wrap { margin-top: clamp(4rem, 10vw, 8rem); padding-top: 0.5rem; }
-.hx-wordmark { display: inline-block; white-space: nowrap; font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; color: var(--text); }
 .hx-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; padding: 1.4rem var(--gutter) 2rem; margin-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; background: none; }
 .hx-footer__links, .hx-footer__social { display: flex; flex-wrap: wrap; gap: 0.5rem 1.2rem; }
 .hx-footer a:hover { color: var(--text); }
