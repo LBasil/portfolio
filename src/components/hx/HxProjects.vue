@@ -26,6 +26,7 @@ onMounted(() => {
 
   stop = drive(root, (p) => {
     const vw = innerWidth
+    if (vw < 768) return // téléphone : bande en balayage natif, rien à piloter
     const focus = vw < 768 ? 0.5 : 0.42
     const k = range(p, 0.04, 0.96)
     const travel = Math.max(0, track.scrollWidth - view.clientWidth + vw * 0.04)
@@ -59,7 +60,7 @@ onBeforeUnmount(() => stop())
       <p class="hx-sub" v-html="t('projects.intro')"></p>
     </div>
 
-    <div ref="stage" class="hx-stage" :style="{ height: `${active.length * 70 + 60}svh` }">
+    <div ref="stage" class="hx-stage" :style="{ '--n': active.length }">
       <div class="hx-pin hx-reel">
         <p class="hx-readout hx-mono" aria-hidden="true">
           <span><b class="hx-now hx-num">01</b> / {{ String(active.length).padStart(2, '0') }}</span>

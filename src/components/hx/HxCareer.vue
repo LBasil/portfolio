@@ -157,7 +157,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div ref="stageEl" class="hx-stage" :style="{ height: `${N * 42 + 70}svh` }">
+    <div ref="stageEl" class="hx-stage" :style="{ '--n': N }">
       <div class="hx-pin hx-career">
         <p class="hx-readout hx-mono" aria-hidden="true">
           <span><b class="hx-idx hx-num">01</b> / {{ pad(N) }}</span>

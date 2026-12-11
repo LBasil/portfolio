@@ -89,6 +89,21 @@ html.hx-page body::before { display: none; }
 .hx-section { padding: clamp(5rem, 11vw, 8rem) var(--gutter) 2rem; }
 .hx-section--tight { padding-bottom: 1rem; }
 .hx-stage { position: relative; }
+.hx-experience .hx-stage { height: calc(var(--n) * 42svh + 70svh); }
+.hx-projects .hx-stage { height: calc(var(--n) * 70svh + 60svh); }
+/* Tablette et téléphone : la scène épinglée est plus courte, on ne reste pas bloqué des écrans entiers */
+@media (max-width: 899px) { .hx-experience .hx-stage { height: calc(var(--n) * 24svh + 70svh); } }
+/* Téléphone : les projets se balaient du doigt, sans épinglage */
+@media (max-width: 767px) {
+  .hx-projects .hx-stage { height: auto; }
+  .hx-projects .hx-pin { position: static; height: auto; overflow: visible; padding: 1rem 0 2rem; }
+  .hx-reel .hx-readout { display: none; }
+  .hx-reel__view { overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; }
+  .hx-reel__view::-webkit-scrollbar { display: none; }
+  .hx-reel__track { transform: none !important; }
+  .hx-reel__card { scroll-snap-align: center; opacity: 1 !important; transform: none !important; }
+  .hx-reel__card img, .hx-reel__card .hx-card__placeholder { transform: none !important; }
+}
 .hx-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
 
 /* ---- À propos ---- */
