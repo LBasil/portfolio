@@ -69,6 +69,8 @@ html.hx-page body::before { display: none; }
 .hx-nav { position: fixed; inset: 0 0 auto; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem var(--gutter); color: #fff; mix-blend-mode: difference; }
 .hx-nav__brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 600; letter-spacing: -0.02em; }
 .hx-nav__brand img { border-radius: 50%; }
+/* Le menu se mélange au fond (difference) : en thème clair cela inverserait le logo, on le ré-inverse pour qu'il garde ses couleurs */
+html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1); }
 .hx-nav__links { display: flex; gap: 1.5rem; margin-left: auto; font-size: 0.88rem; }
 .hx-nav__links a { opacity: 0.7; transition: opacity 0.2s; }
 .hx-nav__links a:hover, .hx-nav__links a.is-active { opacity: 1; }
