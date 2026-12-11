@@ -49,8 +49,17 @@
   <title>Basil L'Hôte - Développeur Front-end JavaScript</title>
   <link rel="icon" href="/images/avatar-64.png" type="image/png">
 
-  <!-- Preload hero background pour améliorer le LCP -->
-  <link rel="preload" href="/images/background.png" as="image" fetchpriority="high">
+  <!-- Fond de l'accueil dès le premier paint (évite un flash) : thème mémorisé, clair par défaut -->
+  <script>
+    document.documentElement.classList.add('js')
+    try {
+      if (location.pathname === '/') {
+        document.documentElement.classList.add('hx-page')
+        document.documentElement.setAttribute('data-bs-theme', localStorage.getItem('theme') === 'dark' ? 'dark' : 'light')
+      }
+    } catch (e) {}
+  </script>
+  <style>html.hx-page{background:#f2eee6}html.hx-page[data-bs-theme=dark]{background:#06080d}</style>
 </head>
 
 <body>
