@@ -37,6 +37,8 @@ const N = computed(() => entries.value.length)
 
 const WINDOW: [number, number] = [0.05, 0.93]
 const stageEl = ref<HTMLElement>()
+const boxEl = ref<HTMLElement>()
+const mqPhone = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null
 const step = ref(0)
 const current = computed(() => entries.value[Math.min(step.value, N.value - 1)])
 
@@ -132,7 +134,7 @@ watch([geo, entries], async () => {
 onMounted(() => {
   mq?.addEventListener('change', onMq)
   bind()
-  if (stageEl.value) stop = drive(stageEl.value, render)
+  if (stageEl.value) stop = drive(stageEl.value, render, () => (mqPhone?.matches ? boxEl.value ?? null : null))
   timelineEntries.forEach((e) => {
     const img = new Image()
     img.src = e.image
@@ -157,6 +159,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
+    <div ref="boxEl" class="hx-tbox">
     <div ref="stageEl" class="hx-stage" :style="{ '--n': N }">
       <div class="hx-pin hx-career">
         <div class="hx-readout hx-mono">
@@ -193,6 +196,7 @@ onBeforeUnmount(() => {
           </div>
         </article>
       </div>
+    </div>
     </div>
   </section>
 </template>

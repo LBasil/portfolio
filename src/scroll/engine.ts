@@ -35,11 +35,11 @@ export function onFrame(fn: Frame) {
 }
 
 /** Appelle render(p) pour une section épinglée, seulement quand elle est visible et que p a bougé. */
-export function drive(section: HTMLElement, render: (p: number) => void) {
+export function drive(section: HTMLElement, render: (p: number) => void, scroller?: () => HTMLElement | null) {
   let last = -1
   return onFrame(() => {
-    const { p, rect, vh } = pinProgress(section)
-    if (rect.bottom < 0 || rect.top > vh) return
+    const { p, visible } = pinProgress(section, scroller?.())
+    if (!visible) return
     if (Math.abs(p - last) < 0.00005) return
     last = p
     render(p)

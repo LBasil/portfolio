@@ -223,3 +223,12 @@ html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1);
   .hx-archives .hx-grid::-webkit-scrollbar { display: none; }
   .hx-archives .hx-grid > * { flex: none; width: 74vw; scroll-snap-align: start; }
 }
+
+/* Téléphone : la timeline est un bloc qui défile à l'intérieur ; on peut toujours faire défiler la page autour */
+@media (max-width: 767px) {
+  .hx-tbox { height: 80svh; overflow-y: auto; overflow-x: hidden; margin: 0 var(--gutter); border: 1px solid var(--line); border-radius: 28px; overscroll-behavior-y: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hx-tbox::-webkit-scrollbar { display: none; }
+  .hx-experience .hx-stage { height: calc(var(--n) * 24svh + 80svh); }
+  .hx-experience .hx-pin { height: 80svh; }
+  .hx-skip { display: none; }
+}
