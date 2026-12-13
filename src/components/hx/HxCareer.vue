@@ -38,6 +38,10 @@ const N = computed(() => entries.value.length)
 const WINDOW: [number, number] = [0.05, 0.93]
 const stageEl = ref<HTMLElement>()
 const boxEl = ref<HTMLElement>()
+// Téléphone : le bloc ne capte le doigt qu'après un appui dessus ; un appui ailleurs rend la main à la page.
+const boxOn = ref(false)
+const onTapBox = () => { if (mqPhone?.matches) boxOn.value = true }
+const onTapAway = (e: Event) => { if (boxOn.value && boxEl.value && !boxEl.value.contains(e.target as Node)) boxOn.value = false }
 const mqPhone = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null
 const step = ref(0)
 const current = computed(() => entries.value[Math.min(step.value, N.value - 1)])
@@ -144,6 +148,7 @@ watch([geo, entries], async () => {
   bind()
 })
 onMounted(() => {
+  document.addEventListener('pointerdown', onTapAway, { passive: true })
   mq?.addEventListener('change', onMq)
   bind()
   if (stageEl.value) stop = drive(stageEl.value, render, () => (mqPhone?.matches ? boxEl.value ?? null : null))
@@ -155,6 +160,7 @@ onMounted(() => {
 onBeforeUnmount(() => {
   stop()
   mq?.removeEventListener('change', onMq)
+  document.removeEventListener('pointerdown', onTapAway)
 })
 </script>
 
@@ -171,7 +177,7 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div ref="boxEl" class="hx-tbox">
+    <div ref="boxEl" class="hx-tbox" :class="{ 'is-active': boxOn }" @click="onTapBox">
     <div ref="stageEl" class="hx-stage" :style="{ '--n': N }">
       <div class="hx-pin hx-career">
         <div class="hx-readout hx-mono">
@@ -211,5 +217,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
     </div>
+    <p class="hx-tbox__hint hx-mono" aria-hidden="true">{{ boxOn ? t('experience.hintOff') : t('experience.hintOn') }}</p>
   </section>
 </template>

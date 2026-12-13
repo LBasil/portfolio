@@ -226,8 +226,9 @@ html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1);
 
 /* Téléphone : la timeline est un bloc qui défile à l'intérieur ; on peut toujours faire défiler la page autour */
 @media (max-width: 767px) {
-  .hx-tbox { height: 80svh; overflow-y: auto; overflow-x: hidden; margin: 0 var(--gutter); border: 1px solid var(--line); border-radius: 28px; overscroll-behavior-y: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .hx-tbox { height: 80svh; overflow-y: hidden; overflow-x: hidden; margin: 0 var(--gutter); border: 1px solid var(--line); border-radius: 28px; overscroll-behavior-y: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
   .hx-tbox::-webkit-scrollbar { display: none; }
+  .hx-tbox.is-active { overflow-y: auto; border-color: var(--accent); }
   .hx-experience .hx-stage { height: calc(var(--n) * 24svh + 80svh); }
   .hx-experience .hx-pin { height: 80svh; }
   .hx-skip { display: none; }
@@ -245,4 +246,17 @@ html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1);
   .hx-career .hx-cap { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; gap: 1rem; align-self: center; padding: 1.2rem; border: 1px solid var(--line); border-radius: 28px; background: var(--panel); }
   .hx-career .hx-cap__desc { max-width: none; font-size: 1rem; }
   .hx-career .hx-cap__title { font-size: clamp(1.4rem, 2vw, 2rem); }
+}
+
+.hx-tbox__hint { display: none; }
+@media (max-width: 767px) { .hx-tbox__hint { display: block; text-align: center; color: var(--muted); font-size: 0.7rem; padding: 0.7rem var(--gutter) 0; } }
+
+/* Grand écran : on remplit la largeur au lieu de laisser la moitié droite vide */
+@media (min-width: 1300px) {
+  .hx-about { grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: 4rem; }
+  .hx-about__text { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4.5rem; align-content: start; }
+  .hx-about__text > p { grid-column: 1; }
+  .hx-about__text > h3 { grid-column: 2; grid-row: 1; align-self: end; }
+  .hx-about__text > .hx-path { grid-column: 2; grid-row: 2 / span 4; align-self: start; }
+  .hx-skills { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: none; gap: 2.4rem 3rem; align-items: start; }
 }
