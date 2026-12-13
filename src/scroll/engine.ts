@@ -53,3 +53,9 @@ export function scrollToTarget(selector: string) {
   if (lenis) lenis.scrollTo(target, { duration: 1.6 })
   else target.scrollIntoView()
 }
+
+/** Défile jusqu'à une position précise de la page, avec Lenis s'il est actif. */
+export function scrollToY(y: number) {
+  if (lenis) lenis.scrollTo(y, { duration: 1.2 })
+  else window.scrollTo({ top: y, behavior: 'smooth' })
+}

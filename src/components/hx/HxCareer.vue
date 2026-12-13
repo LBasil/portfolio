@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import type { TimelineEntry, TimelineFilter } from '@/types'
 import { timelineEntries } from '@/data/timeline'
 import { useLocale } from '@/composables/useLocale'
-import { drive, scrollToTarget } from '@/scroll/engine'
+import { drive, scrollToTarget, scrollToY } from '@/scroll/engine'
 import { clamp, easeOutCubic, range } from '@/scroll/math'
 
 const { t } = useI18n()
@@ -112,6 +112,18 @@ function render(p: number) {
   if (barEl) barEl.style.transform = `scaleX(${range(p, ...WINDOW)})`
 }
 
+// Aller à un point précis : on retrouve la progression qui correspond à ce nœud, puis on défile jusque-là.
+function goTo(i: number) {
+  const stage = stageEl.value
+  if (!stage) return
+  const n = N.value
+  const u = Math.min(i + 0.03, Math.max(1, n - 1))
+  const p = n > 1 ? WINDOW[0] + (u / (n - 1)) * (WINDOW[1] - WINDOW[0]) : WINDOW[0]
+  const box = mqPhone?.matches ? boxEl.value : null
+  if (box) box.scrollTo({ top: p * (stage.offsetHeight - box.clientHeight), behavior: 'smooth' })
+  else scrollToY(stage.getBoundingClientRect().top + window.scrollY + p * (stage.offsetHeight - window.innerHeight))
+}
+
 function bind() {
   const root = stageEl.value
   if (!root) return
@@ -169,13 +181,14 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="hx-career__map">
-          <svg :viewBox="`0 0 ${geo.W} ${geo.H}`" preserveAspectRatio="xMidYMid meet" role="img" :aria-label="t('experience.listAria')">
+          <svg :viewBox="`0 0 ${geo.W} ${geo.H}`" preserveAspectRatio="xMidYMid meet" role="group" :aria-label="t('experience.listAria')">
             <path class="hx-ghost" :d="geo.ghost" fill="none" />
             <g fill="none" stroke-linecap="round">
               <path v-for="(d, i) in geo.legs" :key="`l${i}-${mobile}-${N}-${activeFilter}`" class="hx-leg" :d="d" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" />
             </g>
             <circle v-for="(p, i) in geo.pts" :key="`n${i}-${mobile}-${N}-${activeFilter}`" class="hx-node" :cx="p.x" :cy="p.y" r="6" />
             <text v-for="(l, i) in geo.labels" :key="`t${i}-${mobile}-${N}-${activeFilter}`" class="hx-nlabel" :x="l.x" :y="l.y" :text-anchor="l.anchor">{{ entries[i].label }}</text>
+            <circle v-for="(p, i) in geo.pts" :key="`h${i}-${mobile}-${N}-${activeFilter}`" class="hx-hit" :cx="p.x" :cy="p.y" r="17" tabindex="0" role="button" :aria-label="`${entries[i].label} - ${entries[i].title}`" @click="goTo(i)" @keydown.enter.prevent="goTo(i)" @keydown.space.prevent="goTo(i)" />
             <g class="hx-rider">
               <circle r="15" class="hx-rider__halo" />
               <circle r="5" class="hx-rider__dot" />
