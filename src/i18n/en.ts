@@ -69,6 +69,7 @@ export const en: Messages = {
     title: 'Featured projects',
     intro:
       'Games, tools and interfaces - mostly in <strong>Vue 3</strong> and <strong>JavaScript</strong>. Each project comes with its dev blog when there is one (written in French).',
+    skip: 'Skip the projects',
     archivesTitle: 'Experiments',
     archivesIntro: 'Prototypes and small games - useful to see how I have progressed.',
     show: 'Show the {n} archived projects',

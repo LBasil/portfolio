@@ -2,7 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { projects } from '@/data/projects'
-import { drive } from '@/scroll/engine'
+import { drive, scrollToTarget } from '@/scroll/engine'
 import { clamp, range } from '@/scroll/math'
 import { loopScroller } from '@/scroll/loop'
 import HxProjectCard from './HxProjectCard.vue'
@@ -57,8 +57,7 @@ onMounted(() => {
     const travel = Math.max(0, track.scrollWidth - view.clientWidth + vw * 0.04)
     track.style.transform = `translate3d(${-k * travel}px, 0, 0)`
 
-    let nearest = 0
-    let best = Infinity
+    const nearest = Math.round(k * (cards.length - 1)) // le compteur suit l'avancement, la dernière carte compte comme la dernière
     const rects = cards.map((c) => c.getBoundingClientRect()) // on lit tout, puis on écrit tout
     rects.forEach((r, i) => {
       const off = (r.left + r.width / 2 - vw * focus) / vw
@@ -66,10 +65,6 @@ onMounted(() => {
       cards[i].style.opacity = String(1 - a * 0.5)
       cards[i].style.transform = `scale(${1 - a * 0.06})`
       imgs[i].style.transform = `translate3d(${off * -40}px, 0, 0) scale(1.12)`
-      if (Math.abs(off) < best) {
-        best = Math.abs(off)
-        nearest = i
-      }
     })
     bar.style.transform = `scaleX(${k})`
     now.textContent = String(nearest + 1).padStart(2, '0')
@@ -92,10 +87,11 @@ onBeforeUnmount(() => {
 
     <div ref="stage" class="hx-stage" :style="{ '--n': active.length }">
       <div class="hx-pin hx-reel">
-        <p class="hx-readout hx-mono" aria-hidden="true">
-          <span><b class="hx-now hx-num">01</b> / {{ String(active.length).padStart(2, '0') }}</span>
-          <span class="hx-bar"><span></span></span>
-        </p>
+        <div class="hx-readout hx-mono">
+          <span aria-hidden="true"><b class="hx-now hx-num">01</b> / {{ String(active.length).padStart(2, '0') }}</span>
+          <span class="hx-bar" aria-hidden="true"><span></span></span>
+          <button type="button" class="hx-skip" @click="scrollToTarget('#archives')">{{ t('projects.skip') }} <i class="fas fa-arrow-down" aria-hidden="true"></i></button>
+        </div>
         <div class="hx-reel__view">
           <ol class="hx-reel__track">
             <li v-for="(p, i) in loop(active)" :key="`${i}-${p.title}`" class="hx-reel__card" :inert="isCopy(i, active.length)"><HxProjectCard :project="p" /></li>

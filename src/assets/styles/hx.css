@@ -91,8 +91,8 @@ html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1);
 .hx-section { padding: clamp(5rem, 11vw, 8rem) var(--gutter) 2rem; }
 .hx-section--tight { padding-bottom: 1rem; }
 .hx-stage { position: relative; }
-.hx-experience .hx-stage { height: calc(var(--n) * 42svh + 70svh); }
-.hx-projects .hx-stage { height: calc(var(--n) * 70svh + 60svh); }
+.hx-experience .hx-stage { height: calc(var(--n) * 20svh + 80svh); }
+.hx-projects .hx-stage { height: calc(var(--n) * 45svh + 60svh); }
 /* Tablette et téléphone : la scène épinglée est plus courte, on ne reste pas bloqué des écrans entiers */
 @media (max-width: 899px) { .hx-experience .hx-stage { height: calc(var(--n) * 24svh + 70svh); } }
 /* Téléphone : les projets se balaient du doigt, sans épinglage */
@@ -236,3 +236,13 @@ html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1);
 .hx-hit { fill: transparent; cursor: pointer; outline: none; }
 .hx-hit:focus-visible { stroke: var(--accent); stroke-width: 2; }
 .hx-rider { pointer-events: none; }
+
+/* Grand écran : la timeline à gauche, la fiche de l'étape à droite, au lieu d'une bande large à moitié vide */
+@media (min-width: 1100px) {
+  .hx-career { grid-template-columns: minmax(0, 1fr) clamp(22rem, 27vw, 30rem); grid-template-rows: auto minmax(0, 1fr); column-gap: 2.5rem; align-items: center; }
+  .hx-career .hx-readout { grid-column: 1 / -1; align-self: start; }
+  .hx-career__map { grid-column: 1; grid-row: 2; height: 100%; }
+  .hx-career .hx-cap { grid-column: 2; grid-row: 2; grid-template-columns: 1fr; gap: 1rem; align-self: center; padding: 1.2rem; border: 1px solid var(--line); border-radius: 28px; background: var(--panel); }
+  .hx-career .hx-cap__desc { max-width: none; font-size: 1rem; }
+  .hx-career .hx-cap__title { font-size: clamp(1.4rem, 2vw, 2rem); }
+}

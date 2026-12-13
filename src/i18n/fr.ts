@@ -69,6 +69,7 @@ export const fr = {
     title: 'Projets en vedette',
     intro:
       'Jeux, outils et interfaces - principalement en <strong>Vue 3</strong> et <strong>JavaScript</strong>. Chaque projet avec son dev blog quand il y en a un (rédigés en français).',
+    skip: 'Passer les projets',
     archivesTitle: 'Expérimentations',
     archivesIntro: "Prototypes et petits jeux - utiles pour voir l'évolution.",
     show: 'Voir les {n} projets archivés',

@@ -12,7 +12,7 @@ export const prefersReducedMotion = () => matchMedia('(prefers-reduced-motion: r
 
 /** À appeler une fois à l'affichage de la page d'accueil ; renvoie la fonction d'arrêt. */
 export function startScroll() {
-  if (!prefersReducedMotion()) lenis = new Lenis({ lerp: 0.09, smoothWheel: true, wheelMultiplier: 0.9 })
+  if (!prefersReducedMotion()) lenis = new Lenis({ lerp: 0.13, smoothWheel: true, wheelMultiplier: 1 })
   let raf = 0
   const loop = (time: number) => {
     lenis?.raf(time)
