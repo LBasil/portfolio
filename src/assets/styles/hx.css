@@ -81,7 +81,7 @@ html.hx-page:not([data-bs-theme="dark"]) .hx-nav__brand img { filter: invert(1);
 .js .hx-in { animation: hx-rise 0.9s var(--ease) both; animation-delay: calc(var(--i, 0) * 90ms + 150ms); }
 
 /* ---- Hero ---- */
-.hx-hero { position: relative; min-height: min(100svh, 50rem); display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 7rem var(--gutter) 4.5rem; }
+.hx-hero { position: relative; display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start; padding: clamp(6rem, 12vh, 9rem) var(--gutter) clamp(3rem, 7vh, 5rem); }
 .hx-hero__title { font-size: clamp(3rem, 11vw, 10rem); font-weight: 700; line-height: 0.92; letter-spacing: -0.045em; margin: 1.2rem 0 1.6rem; }
 .hx-hero__lead { max-width: 36rem; font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--muted); }
 .hx-hero .hx-actions { margin-top: 2rem; }
