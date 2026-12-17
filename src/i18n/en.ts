@@ -49,6 +49,8 @@ export const en: Messages = {
     subtitle: '<strong>Ankama Games</strong> · Front-end developer · Dofus Touch',
     period: 'September 2023 → present',
     count: '{n} contributions',
+    hintOnClick: 'Click the frame to scroll the timeline',
+    hintOffClick: 'Click outside to go back to the page',
     hintOn: 'Tap the frame to scroll the timeline',
     hintOff: 'Tap outside to go back to the page',
     skip: 'Skip the timeline',

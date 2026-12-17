@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import type { TimelineEntry, TimelineFilter } from '@/types'
 import { timelineEntries } from '@/data/timeline'
 import { useLocale } from '@/composables/useLocale'
-import { drive, scrollToTarget, scrollToY } from '@/scroll/engine'
+import { drive, scrollToY } from '@/scroll/engine'
 import { clamp, easeOutCubic, range } from '@/scroll/math'
 
 const { t } = useI18n()
@@ -40,7 +40,8 @@ const stageEl = ref<HTMLElement>()
 const boxEl = ref<HTMLElement>()
 // Téléphone : le bloc ne capte le doigt qu'après un appui dessus ; un appui ailleurs rend la main à la page.
 const boxOn = ref(false)
-const onTapBox = () => { if (mqPhone?.matches) boxOn.value = true }
+const onTapBox = () => { boxOn.value = true }
+const coarse = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 const onTapAway = (e: Event) => { if (boxOn.value && boxEl.value && !boxEl.value.contains(e.target as Node)) boxOn.value = false }
 const mqPhone = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null
 const step = ref(0)
@@ -123,7 +124,7 @@ function goTo(i: number) {
   const n = N.value
   const u = Math.min(i + 0.03, Math.max(1, n - 1))
   const p = n > 1 ? WINDOW[0] + (u / (n - 1)) * (WINDOW[1] - WINDOW[0]) : WINDOW[0]
-  const box = mqPhone?.matches ? boxEl.value : null
+  const box = boxEl.value
   if (box) box.scrollTo({ top: p * (stage.offsetHeight - box.clientHeight), behavior: 'smooth' })
   else scrollToY(stage.getBoundingClientRect().top + window.scrollY + p * (stage.offsetHeight - window.innerHeight))
 }
@@ -151,7 +152,7 @@ onMounted(() => {
   document.addEventListener('pointerdown', onTapAway, { passive: true })
   mq?.addEventListener('change', onMq)
   bind()
-  if (stageEl.value) stop = drive(stageEl.value, render, () => (mqPhone?.matches ? boxEl.value ?? null : null))
+  if (stageEl.value) stop = drive(stageEl.value, render, () => boxEl.value ?? null)
   timelineEntries.forEach((e) => {
     const img = new Image()
     img.src = e.image
@@ -177,13 +178,12 @@ onBeforeUnmount(() => {
       </div>
     </div>
 
-    <div ref="boxEl" class="hx-tbox" :class="{ 'is-active': boxOn }" @click="onTapBox">
+    <div ref="boxEl" class="hx-tbox" :class="{ 'is-active': boxOn }" :data-lenis-prevent="boxOn ? '' : null" @click="onTapBox">
     <div ref="stageEl" class="hx-stage" :style="{ '--n': N }">
       <div class="hx-pin hx-career">
         <div class="hx-readout hx-mono">
           <span aria-hidden="true"><b class="hx-idx hx-num">01</b> / {{ pad(N) }}</span>
           <span class="hx-bar" aria-hidden="true"><span></span></span>
-          <button type="button" class="hx-skip" @click="scrollToTarget('#portfolio')">{{ t('experience.skip') }} <i class="fas fa-arrow-down" aria-hidden="true"></i></button>
         </div>
 
         <div class="hx-career__map">
@@ -217,6 +217,6 @@ onBeforeUnmount(() => {
       </div>
     </div>
     </div>
-    <p class="hx-tbox__hint hx-mono" aria-hidden="true">{{ boxOn ? t('experience.hintOff') : t('experience.hintOn') }}</p>
+    <p class="hx-tbox__hint hx-mono" aria-hidden="true">{{ boxOn ? t(coarse ? 'experience.hintOff' : 'experience.hintOffClick') : t(coarse ? 'experience.hintOn' : 'experience.hintOnClick') }}</p>
   </section>
 </template>

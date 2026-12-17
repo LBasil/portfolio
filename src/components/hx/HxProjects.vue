@@ -2,8 +2,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { projects } from '@/data/projects'
-import { drive, scrollToTarget } from '@/scroll/engine'
-import { clamp, range } from '@/scroll/math'
 import { loopScroller } from '@/scroll/loop'
 import HxProjectCard from './HxProjectCard.vue'
 
@@ -12,8 +10,7 @@ const active = computed(() => projects.filter((p) => !p.archived))
 const archived = computed(() => projects.filter((p) => p.archived))
 const showArchives = ref(false)
 
-const stage = ref<HTMLElement>()
-let stop = () => {}
+const reel = ref<HTMLElement>()
 
 // Téléphone : les rangées se balaient sans fin, la liste est donc rendue trois fois (copies inertes).
 const mq = typeof matchMedia === 'function' ? matchMedia('(max-width: 767px)') : null
@@ -29,7 +26,7 @@ watch([phone, showArchives], async () => {
   stopArch()
   await nextTick()
   if (!phone.value) return
-  const view = stage.value?.querySelector<HTMLElement>('.hx-reel__track')
+  const view = reel.value?.querySelector<HTMLElement>('.hx-reel__track')
   if (view?.parentElement) stopReel = loopScroller(view.parentElement, active.value.length, view)
   if (archList.value) stopArch = loopScroller(archList.value, archived.value.length)
 })
@@ -37,45 +34,23 @@ watch([phone, showArchives], async () => {
 onMounted(() => {
   mq?.addEventListener('change', onMq)
   if (phone.value) {
-    const t = stage.value?.querySelector<HTMLElement>('.hx-reel__track')
+    const t = reel.value?.querySelector<HTMLElement>('.hx-reel__track')
     if (t?.parentElement) stopReel = loopScroller(t.parentElement, active.value.length, t)
   }
-  const root = stage.value
-  if (!root) return
-  const view = root.querySelector<HTMLElement>('.hx-reel__view')!
-  const track = root.querySelector<HTMLElement>('.hx-reel__track')!
-  const cards = [...root.querySelectorAll<HTMLElement>('.hx-reel__card')]
-  const imgs = cards.map((c) => c.querySelector<HTMLElement>('img, .hx-card__placeholder')!)
-  const bar = root.querySelector<HTMLElement>('.hx-bar > span')!
-  const now = root.querySelector<HTMLElement>('.hx-now')!
-
-  stop = drive(root, (p) => {
-    const vw = innerWidth
-    if (vw < 768) return // téléphone : bande en balayage natif, rien à piloter
-    const focus = vw < 768 ? 0.5 : 0.42
-    const k = range(p, 0.04, 0.96)
-    const travel = Math.max(0, track.scrollWidth - view.clientWidth + vw * 0.04)
-    track.style.transform = `translate3d(${-k * travel}px, 0, 0)`
-
-    const nearest = Math.round(k * (cards.length - 1)) // le compteur suit l'avancement, la dernière carte compte comme la dernière
-    const rects = cards.map((c) => c.getBoundingClientRect()) // on lit tout, puis on écrit tout
-    rects.forEach((r, i) => {
-      const off = (r.left + r.width / 2 - vw * focus) / vw
-      const a = clamp(Math.abs(off) * 1.6)
-      cards[i].style.opacity = String(1 - a * 0.5)
-      cards[i].style.transform = `scale(${1 - a * 0.06})`
-      imgs[i].style.transform = `translate3d(${off * -40}px, 0, 0) scale(1.12)`
-    })
-    bar.style.transform = `scaleX(${k})`
-    now.textContent = String(nearest + 1).padStart(2, '0')
-  })
 })
 onBeforeUnmount(() => {
-  stop()
   stopReel()
   stopArch()
   mq?.removeEventListener('change', onMq)
 })
+
+// Flèches (ordinateur) : on avance d'une carte à la fois
+function step(dir: number) {
+  const view = reel.value?.querySelector<HTMLElement>('.hx-reel__view')
+  const card = view?.querySelector<HTMLElement>('.hx-reel__card')
+  if (!view || !card) return
+  view.scrollBy({ left: dir * (card.offsetWidth + 28), behavior: 'smooth' })
+}
 </script>
 
 <template>
@@ -85,18 +60,15 @@ onBeforeUnmount(() => {
       <p class="hx-sub" v-html="t('projects.intro')"></p>
     </div>
 
-    <div ref="stage" class="hx-stage" :style="{ '--n': active.length }">
-      <div class="hx-pin hx-reel">
-        <div class="hx-readout hx-mono">
-          <span aria-hidden="true"><b class="hx-now hx-num">01</b> / {{ String(active.length).padStart(2, '0') }}</span>
-          <span class="hx-bar" aria-hidden="true"><span></span></span>
-          <button type="button" class="hx-skip" @click="scrollToTarget('#archives')">{{ t('projects.skip') }} <i class="fas fa-arrow-down" aria-hidden="true"></i></button>
-        </div>
-        <div class="hx-reel__view">
-          <ol class="hx-reel__track">
-            <li v-for="(p, i) in loop(active)" :key="`${i}-${p.title}`" class="hx-reel__card" :inert="isCopy(i, active.length)"><HxProjectCard :project="p" /></li>
-          </ol>
-        </div>
+    <div ref="reel" class="hx-reel">
+      <div class="hx-reel__view">
+        <ol class="hx-reel__track">
+          <li v-for="(p, i) in loop(active)" :key="`${i}-${p.title}`" class="hx-reel__card" :inert="isCopy(i, active.length)"><HxProjectCard :project="p" /></li>
+        </ol>
+      </div>
+      <div class="hx-reel__nav">
+        <button type="button" class="hx-pill" @click="step(-1)" :aria-label="t('experience.prev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="hx-pill" @click="step(1)" :aria-label="t('experience.next')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>

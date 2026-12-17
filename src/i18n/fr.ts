@@ -49,6 +49,8 @@ export const fr = {
     subtitle: '<strong>Ankama Games</strong> · Développeur front-end · Dofus Touch',
     period: "Septembre 2023 → aujourd'hui",
     count: '{n} contributions',
+    hintOnClick: 'Cliquez sur le cadre pour faire défiler la timeline',
+    hintOffClick: 'Cliquez en dehors pour reprendre la page',
     hintOn: 'Touchez le cadre pour faire défiler la timeline',
     hintOff: 'Touchez en dehors pour reprendre la page',
     skip: 'Passer la timeline',
