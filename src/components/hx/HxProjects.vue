@@ -67,8 +67,8 @@ function step(dir: number) {
         </ol>
       </div>
       <div class="hx-reel__nav">
-        <button type="button" class="hx-pill" @click="step(-1)" :aria-label="t('experience.prev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
-        <button type="button" class="hx-pill" @click="step(1)" :aria-label="t('experience.next')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button type="button" class="hx-btn hx-btn--icon" @click="step(-1)" :aria-label="t('experience.prev')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <button type="button" class="hx-btn hx-btn--icon" @click="step(1)" :aria-label="t('experience.next')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </div>
     </div>
   </section>
@@ -76,7 +76,7 @@ function step(dir: number) {
   <section id="archives" class="hx-section hx-archives" aria-labelledby="archives-title">
     <h2 id="archives-title" class="hx-h2" data-reveal>{{ t('projects.archivesTitle') }}</h2>
     <p class="hx-sub" data-reveal style="--i: 1">{{ t('projects.archivesIntro') }}</p>
-    <button type="button" class="hx-pill" data-reveal style="--i: 2" :aria-expanded="showArchives" aria-controls="archives-list" @click="showArchives = !showArchives">
+    <button type="button" class="hx-btn" data-reveal style="--i: 2" :aria-expanded="showArchives" aria-controls="archives-list" @click="showArchives = !showArchives">
       <i class="fas" :class="showArchives ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i>&nbsp;
       {{ showArchives ? t('projects.hide') : t('projects.show', { n: archived.length }) }}
     </button>

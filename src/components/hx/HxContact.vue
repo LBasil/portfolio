@@ -22,10 +22,10 @@ async function copyEmail() {
       <li><i class="fas fa-wifi" aria-hidden="true"></i> {{ t('contact.remote') }}</li>
     </ul>
     <div class="hx-actions" data-reveal style="--i: 3">
-      <a class="hx-pill hx-pill--solid" href="https://github.com/LBasil" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>&nbsp;GitHub</a>
-      <a class="hx-pill" href="https://www.linkedin.com/in/basil-l-hote-a653b8213" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>&nbsp;LinkedIn</a>
-      <a class="hx-pill" href="/CV-Basil-LHote.pdf" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i>&nbsp;{{ t('contact.cv') }}</a>
-      <button class="hx-pill" type="button" :aria-label="copied ? t('contact.copiedAria') : t('contact.copy')" @click="copyEmail">
+      <a class="hx-btn hx-btn--main" href="https://github.com/LBasil" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i>&nbsp;GitHub</a>
+      <a class="hx-btn" href="https://www.linkedin.com/in/basil-l-hote-a653b8213" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in" aria-hidden="true"></i>&nbsp;LinkedIn</a>
+      <a class="hx-btn" href="/CV-Basil-LHote.pdf" download><i class="fas fa-file-arrow-down" aria-hidden="true"></i>&nbsp;{{ t('contact.cv') }}</a>
+      <button class="hx-btn" type="button" :aria-label="copied ? t('contact.copiedAria') : t('contact.copy')" @click="copyEmail">
         <i class="fas" :class="copied ? 'fa-check' : 'fa-envelope'" aria-hidden="true"></i>&nbsp;{{ copied ? t('contact.copied') : 'basil.lhote@gmail.com' }}
       </button>
     </div>

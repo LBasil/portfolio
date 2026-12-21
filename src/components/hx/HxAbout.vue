@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useCountUp } from '@/composables/useCountUp'
 import { useLocale } from '@/composables/useLocale'
 import { timelineEntries } from '@/data/timeline'
 import { projects } from '@/data/projects'
@@ -13,14 +12,11 @@ const { localize } = useLocale()
 const ANKAMA_START = new Date('2023-09-01')
 const yearsAtAnkama = Math.floor((Date.now() - ANKAMA_START.getTime()) / (1000 * 60 * 60 * 24 * 365.25))
 
-const contributions = useCountUp(timelineEntries.length)
-const years = useCountUp(yearsAtAnkama)
-const sideProjects = useCountUp(projects.length)
 
 const stats = computed(() => [
-  { target: timelineEntries.length, countUp: contributions, suffix: '', label: t('about.statContributions'), sublabel: t('about.statContributionsSub') },
-  { target: yearsAtAnkama, countUp: years, suffix: '+', label: t('about.statYears'), sublabel: t('about.statYearsSub', { year: new Date().getFullYear() }) },
-  { target: projects.length, countUp: sideProjects, suffix: '', label: t('about.statProjects'), sublabel: t('about.statProjectsSub') }
+  { target: timelineEntries.length, suffix: '', label: t('about.statContributions'), sublabel: t('about.statContributionsSub') },
+  { target: yearsAtAnkama, suffix: '+', label: t('about.statYears'), sublabel: t('about.statYearsSub', { year: new Date().getFullYear() }) },
+  { target: projects.length, suffix: '', label: t('about.statProjects'), sublabel: t('about.statProjectsSub') }
 ])
 </script>
 
@@ -29,17 +25,15 @@ const stats = computed(() => [
     <h2 id="about-title" class="hx-h2" data-reveal>{{ t('about.title') }}</h2>
     <div class="hx-about">
       <div class="hx-about__side" data-reveal>
-        <img class="hx-about__avatar" src="/images/avatar.webp" :alt="t('about.avatarAlt')" width="150" height="150" />
         <div class="hx-stats">
-          <div
+           <div
             v-for="stat in stats"
             :key="stat.label"
-            :ref="(element) => { stat.countUp.el.value = element as HTMLElement | null }"
             class="hx-stat"
             role="group"
             :aria-label="t('about.statAria', { value: stat.target, suffix: stat.suffix, label: stat.label, sub: stat.sublabel })"
           >
-            <div class="hx-stat__n hx-num" aria-hidden="true">{{ stat.countUp.displayed }}{{ stat.suffix }}</div>
+            <div class="hx-stat__n hx-num" aria-hidden="true">{{ stat.target }}{{ stat.suffix }}</div>
             <div class="hx-stat__l" aria-hidden="true">{{ stat.label }}</div>
             <div class="hx-stat__s" aria-hidden="true">{{ stat.sublabel }}</div>
           </div>
