@@ -17,6 +17,20 @@ export const projects: Project[] = [
     blogLabel: { fr: 'Étude de cas', en: 'Case study' }
   },
   {
+    title: 'Noctiluque',
+    description: {
+      fr: "Jeu de déduction pour mobile et PC, inspiré d'Orapa Mine : on envoie des rayons dans une grille marine pour retrouver les créatures cachées. IA à trois niveaux dans un Web Worker, duel en ligne par salon à code, mode solo avec fosse du jour, PWA. Vue 3, TypeScript, moteur partagé client/serveur.",
+      en: 'Deduction game for mobile and PC, inspired by Orapa Mine: send rays into an undersea grid to find the hidden creatures. Three-level AI in a Web Worker, online duels with a room code, solo mode with a daily pit, PWA. Vue 3, TypeScript, engine shared between client and server.'
+    },
+    url: 'https://noctiluque-client.vercel.app/',
+    repoUrl: 'https://github.com/LBasil/noctiluque',
+    image: '/images/noctiluque.webp',
+    badges: ['VueJS', 'TypeScript', 'Game'],
+    archived: false,
+    hasBlog: false,
+    blogUrl: ''
+  },
+  {
     title: 'Dependency Analyzer',
     description: {
       fr: 'Outil en ligne de commande et page de visualisation des dépendances entre fichiers (JS, TS, Vue). Tests et CI GitHub Actions.',
